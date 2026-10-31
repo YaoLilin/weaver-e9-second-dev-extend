@@ -57,13 +57,13 @@ public class InterfaceConfDao {
         List<InterfaceParamRecord> records = new ArrayList<>();
         while (recordSet.next()) {
             InterfaceParamRecord paramRecord = new InterfaceParamRecord();
-            paramRecord.setPosition(recordSet.getInt("position"));
+            paramRecord.setPosition(Convert.toInt(recordSet.getString("position"), 0));
             paramRecord.setParamId(recordSet.getString("param_id"));
             paramRecord.setParentId(recordSet.getString("parent_id"));
             paramRecord.setName(recordSet.getString("name"));
             paramRecord.setShowName(recordSet.getString("show_name"));
             paramRecord.setType(Convert.toInt(recordSet.getString("type"), 0));
-            paramRecord.setRequired(recordSet.getInt("required"));
+            paramRecord.setRequired(Convert.toInt(recordSet.getString("required"), 0));
             records.add(paramRecord);
         }
         return records;
@@ -75,7 +75,7 @@ public class InterfaceConfDao {
             throw new SqlExecuteException(buildSqlMessage(sql, apiId), sql);
         }
         if (recordSet.next()) {
-            return Optional.of(recordSet.getInt("id"));
+            return Optional.ofNullable(Convert.toInt(recordSet.getString("id")));
         }
         return Optional.empty();
     }

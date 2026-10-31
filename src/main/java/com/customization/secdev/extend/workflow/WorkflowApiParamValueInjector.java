@@ -5,6 +5,7 @@ import cn.hutool.core.util.StrUtil;
 import com.customization.secdev.extend.api.param.ApiParamValueInjector;
 import com.customization.yll.common.RecordSetFactory;
 import com.customization.yll.common.exception.ConfigurationException;
+import com.customization.yll.common.util.AmountUtil;
 import com.customization.yll.common.workflow.WorkflowFieldValueManager;
 import com.customization.yll.common.workflow.anotations.ActionParam;
 import com.customization.yll.common.workflow.interfaces.WorkflowFieldValueFetchInterface;
@@ -346,14 +347,16 @@ public class WorkflowApiParamValueInjector implements ApiParamValueInjector {
             if (Long.class.equals(targetType) || long.class.equals(targetType)) {
                 return Long.parseLong(rawValue);
             }
+            // 小数类金额字段：表单金额字段可能带千分位显示值（如 8,800.00），先去除千分位再转换；
+            // 整数类型不做去除，避免破坏「多个值以逗号拼接」的既有赋值规则。
             if (Double.class.equals(targetType) || double.class.equals(targetType)) {
-                return Double.parseDouble(rawValue);
+                return Double.parseDouble(AmountUtil.removeSeparator(rawValue));
             }
             if (Float.class.equals(targetType) || float.class.equals(targetType)) {
-                return Float.parseFloat(rawValue);
+                return Float.parseFloat(AmountUtil.removeSeparator(rawValue));
             }
             if (BigDecimal.class.equals(targetType)) {
-                return new BigDecimal(rawValue);
+                return AmountUtil.parse(rawValue);
             }
             if (Boolean.class.equals(targetType) || boolean.class.equals(targetType)) {
                 return "1".equals(rawValue) || "true".equalsIgnoreCase(rawValue);

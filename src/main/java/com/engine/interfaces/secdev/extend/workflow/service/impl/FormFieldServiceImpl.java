@@ -1,5 +1,6 @@
 package com.engine.interfaces.secdev.extend.workflow.service.impl;
 
+import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.StrUtil;
 import com.customization.yll.common.IntegrationLog;
 import com.customization.yll.common.RecordSetFactory;
@@ -54,7 +55,7 @@ public class FormFieldServiceImpl extends Service implements FormFieldService {
             log.warn("无此流程id信息，流程id：" + workflowId);
             return null;
         }
-        int formId = recordSet.getInt("formid");
+        int formId = Convert.toInt(recordSet.getString("formid"), 0);
         return getFormFieldsByFormId(formId);
     }
 
@@ -81,7 +82,7 @@ public class FormFieldServiceImpl extends Service implements FormFieldService {
             log.warn("无此建模id信息，建模id：" + modeId);
             return null;
         }
-        int formId = recordSet.getInt("formid");
+        int formId = Convert.toInt(recordSet.getString("formid"), 0);
         return getFormFieldsByFormId(formId);
     }
 

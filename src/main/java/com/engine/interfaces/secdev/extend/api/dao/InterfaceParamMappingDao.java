@@ -41,7 +41,7 @@ public class InterfaceParamMappingDao {
             throw new SqlExecuteException(buildSqlMessage(sql, confId), sql);
         }
         if (recordSet.next()) {
-            return recordSet.getInt("id");
+            return Convert.toInt(recordSet.getString("id"));
         }
         return null;
     }
@@ -82,8 +82,8 @@ public class InterfaceParamMappingDao {
             throw new SqlExecuteException(buildSqlMessage(sql, mainId), sql);
         }
         while (recordSet.next()) {
-            int assignmentId = recordSet.getInt("assignment_id");
-            if (assignmentId > 0) {
+            Integer assignmentId = Convert.toInt(recordSet.getString("assignment_id"));
+            if (assignmentId != null && assignmentId > 0) {
                 assignmentIds.add(assignmentId);
             }
         }
